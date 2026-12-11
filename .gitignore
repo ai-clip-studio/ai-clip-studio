@@ -1,0 +1,34 @@
+# Environment & secrets
+.env
+.env.local
+.env.production
+*.pem
+*.key
+
+# Runtime data & local storage (never commit user media/DBs)
+backend/data/
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+npm-debug.log*
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

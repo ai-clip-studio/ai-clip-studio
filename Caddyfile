@@ -1,0 +1,18 @@
+# Automatic HTTPS Reverse Proxy (Let's Encrypt SSL)
+# Set DOMAIN in .env (e.g., DOMAIN=clips.yourdomain.com) or use :80 for IP-only testing.
+{$DOMAIN::80} {
+    encode gzip
+
+    # Large authorized video uploads (up to 2GB+)
+    request_body {
+        max_size 2048MB
+    }
+
+    handle /api/* {
+        reverse_proxy backend:8000
+    }
+
+    handle {
+        reverse_proxy frontend:3000
+    }
+}
